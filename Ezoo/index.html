@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>POS Billing System</title>
+
+<link rel="stylesheet" href="style.css">
+<!-- Add icons -->
+ <script src="https://kit.fontawesome.com/bfc6a1edf2.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+   
+
+<!-- header -->
+ <header class="header">
+
+    <!-- LEFT -->
+    <div class="header-left">
+        <div class="logo"> <a href="https://ideas-to-life.netlify.app/"> <img src="logo.png"  style="width:35px;height:35px;border-radius: 50%; margin-right: 1rem;" alt=""></a>
+ Bhola Cold Drinks</div>
+        <span class="tagline">Fast Billing System</span>
+    </div>
+
+    <!-- CENTER -->
+    <div class="header-center">
+        <input type="text" id="searchHeader" placeholder="🔍 Search drinks..." onkeyup="searchProduct(this.value)">
+    </div>
+
+    <!-- RIGHT -->
+    <div class="header-right">
+
+        <div class="header-info">
+            <!-- <span>🧾 Bill: <b id="billNo"></b></span> -->
+            <!-- <span>🕒 <b id="time"></b></span> -->
+             <!-- update time -->
+              <!-- <div class="clock">
+    <span id="hours">00</span>
+    <span class="colon">:</span>
+    <span id="minutes">00</span>
+    <span class="colon">:</span>
+    <span id="seconds">00</span>
+</div> -->
+
+<div class="clock-box">
+
+    <div class="clock">
+        <span id="hours">00</span>
+        <span class="colon">:</span>
+        <span id="minutes">00</span>
+        <span class="colon">:</span>
+        <span id="seconds">00</span>
+        <span id="ampm">AM</span>
+    </div>
+
+    <div class="date" id="billdate"></div>
+
+</div>
+
+
+        </div>
+
+        <button onclick="toggleTheme()" id="themeToggle">🌙</button>
+
+    </div>
+
+</header>
+     <!-- header close -->
+<h1 style="color:rgb(103, 102, 101)">POS Billing System</h1>
+
+<div class="container">
+
+<!-- LEFT PANEL -->
+
+<div class="left">
+
+<h2>Customer Details <i class="fa-solid fa-user" ></i></h2>
+
+<input type="text" id="cname" placeholder="Customer Name">
+<input type="text" id="cmobile" placeholder="Mobile Number">
+<input type="text" id="caddress" placeholder="Address">
+
+<button onclick="startBilling()">Start Billing</button>
+   <audio id="startSound" preload="auto">
+      <source src="entry.mp3" type="audio/mpeg">
+  </audio>
+  <!-- Welcome Popup -->
+<div id="welcomePopup" style="
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.95);
+    color: #0c10e6;
+    padding: 10px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    display: none;
+    z-index: 9999;
+">
+    Welcome, <span id="welcomeName"></span>! 🎉
+</div>
+
+
+<input type="text" placeholder="🔍 Search drinks..." onkeyup="searchProduct(this.value)">
+ <h4>Products</h4>
+<div id="products" class="products"> 
+   
+</div>
+
+
+
+
+
+</div>
+
+
+<!-- RIGHT PANEL / BILL -->
+
+<div class="bill" id="bill">
+
+<div class="shop-header">
+    <div class="logo">
+        <img src="https://png.pngtree.com/png-vector/20251216/ourmid/pngtree-lord-krishna-playing-flute-religious-festival-celebration-symbol-png-image_18198249.webp" alt="logo" width="60px">
+    </div>
+
+<h2>Bhola Cold Drinks</h2>
+
+<p>Bhamori </p>
+<p>Phone: 7247835971</p>
+
+</div>
+
+<hr>
+
+<div>
+
+Bill No: <span id="billNo"></span><br>
+
+Date: <span id="date"></span><br>
+
+Time: <span id="time"></span>
+
+</div>
+
+<hr>
+
+<div>
+
+Customer: <span id="billCustomer"></span><br>
+Mobile: <span id="billMobile"></span><br>
+Address: <span id="billAddress"></span>
+
+</div>
+
+<hr>
+
+<table id="billTable">
+
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Rate</th>
+<th>Total</th>
+</tr>
+
+</table>
+
+<hr>
+
+<div>
+
+Total Items: <span id="totalItems">0</span><br>
+Total Qty: <span id="totalQty">0</span><br>
+
+<h3>Total ₹ <span id="grandTotal">0</span></h3>
+
+</div>
+
+<hr>
+
+<p>Mode of Payment: Cash</p>
+
+<p class="thanks">Thank You! Visit Again!</p>
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+
+<button onclick="printBill()">Print Bill</button>
+
+<button onclick="shareWhatsApp()">Share WhatsApp</button>
+
+<button onclick="shareEmail()">Share Email</button>
+
+</div>
+
+
+
+<script src="script.js"></script>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            
+            <h3>🥤 Bhola Cold Drinks</h3>
+             <a id="para">This Project is only for practice, I hope you will enjoy this project.</a>
+
+        </div>
+
+        <div class="footer-box">
+            <h4>Quick Links </h4>
+            
+          <p><span>⤷ </span><a href="https://gleeful-cold-drink-web.netlify.app/" >Home </a></p>
+           <p><span>⤷ </span><a href="" >Billing </a></p>
+           <p><span>⤷ </span><a href="#products">Products </a></p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Contact</h4>
+         <p><span>✆</span> <a href="#" >+91 7247835971 </p></a>
+         <p><span>📍</span><a href="#" > Bhamori</p></a>
+        </div>
+         <div class="footer-box">
+            <h4>Follow Us</h4>
+         <a href="https://www.linkedin.com/in/aman-kumar-462a21316/"><i class="fa-brands fa-linkedin-in"  id="link"></i></a>
+         <a href="https://github.com/student-AmanKumar"><i class="fa-brands fa-github"  id="git"></i></a>
+         <a href="https://www.instagram.com/ydvaman_______/"><i class="fa-brands fa-instagram"  id="insta"></i></a>
+        </div>
+       
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>©</span> 2026 Bhola Cold Drinks | All Rights Reserved
+    </div>
+
+</footer>
+
+</body>
+<audio id="addSound" src="click.mp3"></audio>
+</html>
